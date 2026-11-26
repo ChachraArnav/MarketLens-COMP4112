@@ -1,0 +1,3 @@
+Risk_Definition,Chosen_Model,Threshold,Test_Average_Precision,Random_Guessing_AP,Times_Better_Than_Random,Volatility_Rule_AP_2026,Volatility_Rule_AP_2025,Recall,Precision,F1,Risk_Days,Total_Days
+Fixed_Risk,Random Forest,0.1,0.251,0.113,2.22,0.2653,0.1244,0.771,0.2073,0.3267,310,2743
+Adjusted_Risk,Logistic Regression,0.5,0.067,0.0583,1.15,0.0531,0.0487,0.4062,0.0538,0.095,160,2743

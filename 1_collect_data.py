@@ -1,3 +1,8 @@
+# Step 1: Download daily ETF prices from Yahoo Finance.
+#
+# Run this only if you want fresh data. The downloaded files are already
+# saved in data/raw, and downloading again will change the results.
+#
 
 import yfinance as yf
 import pandas as pd

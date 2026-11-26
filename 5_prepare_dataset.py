@@ -1,3 +1,9 @@
+# Step 5: Build the machine learning dataset.
+#
+# Features describe each ETF using ONLY data up to that day.
+# Labels describe what happened over the NEXT five trading days.
+# A model learns to predict the label from the features.
+
 
 import pandas as pd
 import numpy as np
@@ -108,5 +114,15 @@ print(data["Fixed_Risk"].value_counts(normalize=True) * 100)
 
 print("\nAdjusted risk distribution:")
 print(data["Adjusted_Risk"].value_counts(normalize=True) * 100)
+
+# How often each ETF had a risk event (used in the report and dashboard)
+risk_by_etf = data.groupby("Ticker")[["Fixed_Risk", "Adjusted_Risk"]].mean() * 100
+risk_by_etf = risk_by_etf.round(2).sort_values("Fixed_Risk", ascending=False)
+
+Path("results").mkdir(exist_ok=True)
+risk_by_etf.to_csv("results/risk_definition_comparison.csv")
+
+print("\nRisk events by ETF (% of days):")
+print(risk_by_etf.to_string())
 
 print("\nFinal dataset saved successfully!")
